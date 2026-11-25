@@ -10,3 +10,21 @@ def test_health_check():
 
     assert response.status_code == 200
     assert response.json() == {"status": "healthy"}
+
+
+def test_get_referrals():
+    response = client.get("/referrals")
+
+    assert response.status_code == 200
+    assert response.json() == [
+        {
+            "id": 1,
+            "name": "John Smith",
+            "status": "pending",
+        },
+        {
+            "id": 2,
+            "name": "Mary Johnson",
+            "status": "approved",
+        },
+    ]

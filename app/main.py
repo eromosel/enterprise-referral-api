@@ -5,7 +5,7 @@ app = FastAPI(title="Enterprise Referral API")
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    return {"status": "healthy", "message": "Hello from Engineer A"}
 
 
 @app.get("/referrals")

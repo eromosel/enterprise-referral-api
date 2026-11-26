@@ -9,7 +9,10 @@ def test_health_check():
     response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "healthy", "message":"System operational -Engineer B"}
+    assert response.json() == {
+        "status": "healthy",
+        "message": "System operational -Engineer B",
+    }
 
 
 def test_get_referrals():

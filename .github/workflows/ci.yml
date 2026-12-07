@@ -34,8 +34,17 @@ jobs:
 
       - name: run tests
         run: python -m pytest -v
+    
+  deploy-staging:
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
 
-        
+    environment: staging
+
+    steps: 
+      - name: Deploy to staging
+        run: echo "Deploying application to staging..."
 
        
       
